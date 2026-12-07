@@ -25,4 +25,19 @@ Before launching the commercial service, select hosting appropriate for business
 
 ## Visual and music assets
 
-The illustrations are original inline SVG and CSS. The external recordings are linked, not copied. No licence to redistribute music or artwork is implied by access to this public code repository.
+The editorial hospitality photographs are AI-generated illustrations of imagined venues. The original inline SVG and CSS illustrations serve as fallbacks when image assets are absent. The external recordings are linked, not copied. No licence to redistribute music or artwork is implied by access to this public code repository.
+
+### Editorial image assets
+
+Place the six optimized WebP images in the repository root's `assets/` directory. The responsive layout is wired to these exact paths:
+
+| Asset | Dimensions | Purpose |
+| --- | --- | --- |
+| `assets/hero-lounge.webp` | 1600 × 900 | Hero banner |
+| `assets/grand-lounge.webp` | 1000 × 750 | Collection cover |
+| `assets/after-hours.webp` | 1000 × 750 | Collection cover |
+| `assets/coastal-sessions.webp` | 1000 × 750 | Collection cover |
+| `assets/dinner-collection.webp` | 1000 × 750 | Collection cover |
+| `assets/morning-ritual.webp` | 1000 × 750 | Collection cover |
+
+The Pages workflow copies the assets directory automatically when present. Until the image files are committed, SVG illustrations remain visible. These generated images do not depict actual clients.

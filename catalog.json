@@ -19,7 +19,8 @@
         "Boutique hotels",
         "Lounges",
         "Luxury retail"
-      ]
+      ],
+      "editorial_image": "assets/grand-lounge.webp"
     },
     {
       "id": "after-hours",
@@ -36,7 +37,8 @@
       "venues": [
         "Cocktail bars",
         "Wine bars"
-      ]
+      ],
+      "editorial_image": "assets/after-hours.webp"
     },
     {
       "id": "coastal-sessions",
@@ -54,7 +56,8 @@
       "venues": [
         "Beach clubs",
         "Terraces"
-      ]
+      ],
+      "editorial_image": "assets/coastal-sessions.webp"
     },
     {
       "id": "dinner-collection",
@@ -71,7 +74,8 @@
       "venues": [
         "Fine dining",
         "Restaurants"
-      ]
+      ],
+      "editorial_image": "assets/dinner-collection.webp"
     },
     {
       "id": "morning-ritual",
@@ -89,7 +93,8 @@
         "Cafés",
         "Breakfast restaurants",
         "Offices"
-      ]
+      ],
+      "editorial_image": "assets/morning-ritual.webp"
     }
   ],
   "tracks": [
@@ -145,5 +150,6 @@
       "audio_master": null,
       "status": "preview"
     }
-  ]
+  ],
+  "editorial_hero_image": "assets/hero-lounge.webp"
 }
