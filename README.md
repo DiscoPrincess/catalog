@@ -29,7 +29,7 @@ The editorial hospitality photographs are AI-generated illustrations of imagined
 
 ### Editorial image assets
 
-Place the six optimized WebP images in the repository root's `assets/` directory. The responsive layout is wired to these exact paths:
+The six optimized WebP images are committed in the repository root's `assets/` directory. The responsive layout uses these paths:
 
 | Asset | Dimensions | Purpose |
 | --- | --- | --- |
@@ -40,4 +40,4 @@ Place the six optimized WebP images in the repository root's `assets/` directory
 | `assets/dinner-collection.webp` | 1000 × 750 | Collection cover |
 | `assets/morning-ritual.webp` | 1000 × 750 | Collection cover |
 
-The Pages workflow copies the assets directory automatically when present. Until the image files are committed, SVG illustrations remain visible. These generated images do not depict actual clients.
+The Pages workflow copies the assets directory automatically. SVG illustrations provide a fallback if a photo fails to load. These generated images do not depict actual clients.
