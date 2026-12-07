@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "brand": "DiscoPrincess — The Listening Collection",
+  "commercial_service_status": "development",
+  "collections": [
+    {
+      "id": "grand-lounge",
+      "title": "The Grand Lounge",
+      "status": "preview",
+      "genre": [
+        "Smooth jazz",
+        "Contemporary jazz"
+      ],
+      "target_bpm": [
+        65,
+        90
+      ],
+      "venues": [
+        "Boutique hotels",
+        "Lounges",
+        "Luxury retail"
+      ]
+    },
+    {
+      "id": "after-hours",
+      "title": "After Hours",
+      "status": "planned",
+      "genre": [
+        "Jazz",
+        "Instrumental neo-soul"
+      ],
+      "target_bpm": [
+        75,
+        105
+      ],
+      "venues": [
+        "Cocktail bars",
+        "Wine bars"
+      ]
+    },
+    {
+      "id": "coastal-sessions",
+      "title": "Coastal Sessions",
+      "status": "planned",
+      "genre": [
+        "Bossa nova",
+        "Balearic lounge",
+        "Acoustic jazz"
+      ],
+      "target_bpm": [
+        90,
+        115
+      ],
+      "venues": [
+        "Beach clubs",
+        "Terraces"
+      ]
+    },
+    {
+      "id": "dinner-collection",
+      "title": "The Dinner Collection",
+      "status": "planned",
+      "genre": [
+        "Instrumental soul",
+        "Jazz"
+      ],
+      "target_bpm": [
+        65,
+        95
+      ],
+      "venues": [
+        "Fine dining",
+        "Restaurants"
+      ]
+    },
+    {
+      "id": "morning-ritual",
+      "title": "Morning Ritual",
+      "status": "planned",
+      "genre": [
+        "Acoustic jazz",
+        "Mellow funk"
+      ],
+      "target_bpm": [
+        75,
+        100
+      ],
+      "venues": [
+        "Cafés",
+        "Breakfast restaurants",
+        "Offices"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "GL-0001",
+      "display_label": "Selection 01",
+      "title": null,
+      "artist": null,
+      "collection_id": "grand-lounge",
+      "preview": {
+        "provider": "Treblo",
+        "url": "https://treblo.com/song/6774e6d1-06cb-4cf1-898e-59c75e19fce5",
+        "playback": "external-link",
+        "verified": false
+      },
+      "duration_seconds": null,
+      "bpm": null,
+      "key": null,
+      "mood": [],
+      "instruments": [],
+      "isrc": null,
+      "master_rightsholder": null,
+      "composition_rightsholders": [],
+      "production_method": null,
+      "licensing_territories": [],
+      "commercial_clearance": "pending",
+      "audio_master": null,
+      "status": "preview"
+    },
+    {
+      "id": "GL-0002",
+      "display_label": "Selection 02",
+      "title": null,
+      "artist": null,
+      "collection_id": "grand-lounge",
+      "preview": {
+        "provider": "Treblo",
+        "url": "https://treblo.com/song/0bbc47a6-2d6d-49ac-936d-62ed37466881",
+        "playback": "external-link",
+        "verified": false
+      },
+      "duration_seconds": null,
+      "bpm": null,
+      "key": null,
+      "mood": [],
+      "instruments": [],
+      "isrc": null,
+      "master_rightsholder": null,
+      "composition_rightsholders": [],
+      "production_method": null,
+      "licensing_territories": [],
+      "commercial_clearance": "pending",
+      "audio_master": null,
+      "status": "preview"
+    }
+  ]
+}

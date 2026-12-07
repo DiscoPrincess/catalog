@@ -1,0 +1,28 @@
+# DiscoPrincess — The Listening Collection
+
+An independent hospitality music catalog in development, with a dark, champagne-gold visual identity and five curated collections. The initial website is a public project showcase, not a live commercial streaming or licensing service.
+
+- Project goal: https://github.com/DiscoPrincess/catalog/issues/1
+- Intended Pages preview: https://discoprincess.github.io/catalog/
+- Website entry: `index.html`
+- Structured public repertoire metadata: `catalog.json`
+
+## Local development
+
+No dependencies or build step. Run `python -m http.server 8000` in the repository root and visit http://localhost:8000. Google Fonts are optional; system fallbacks work offline. The supplied Treblo previews open on their original host.
+
+## Catalog maintenance
+
+Add a new track to `catalog.json` with a stable collection-prefixed identifier. Update the matching listening section in `index.html` until the catalog-driven player is implemented. Preserve null for unknown metadata; the initial two track titles, artists, durations and rights status have not been independently verified. Do not publish private rights documents or master recordings in this public repository.
+
+Required before licensing: accurate title and artist, duration, BPM, master and composition rights, commercial-use terms, territory, production method, performer/producer obligations, applicable collective licensing, and ISRC when appropriate. Keep evidence privately. A public preview link is not a commercial licence.
+
+## Deployment
+
+GitHub Pages is suitable for the static development showcase. If branch publishing is configured, select main / (root) under Settings > Pages. If GitHub Actions is the selected source, use the Pages workflow. The site does not process payments, transmit inquiries, grant rights or collect customer data.
+
+Before launching the commercial service, select hosting appropriate for business use, configure a verified contact and privacy notice, complete rights clearance, and implement production inquiry handling, agreements, playback and billing. Review GitHub Pages usage restrictions: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits.
+
+## Visual and music assets
+
+The illustrations are original inline SVG and CSS. The external recordings are linked, not copied. No licence to redistribute music or artwork is implied by access to this public code repository.
