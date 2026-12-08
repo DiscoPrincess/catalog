@@ -45,10 +45,11 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 @media(max-width:700px){.audio-controls{padding:0 12px 16px}.audio-track .track{gap:10px}}
 .preview-icon[hidden],.audio-unavailable[hidden]{display:none!important}.audio-unavailable{font-size:11px;color:var(--muted);padding:0 20px 16px}.audio-track .track{padding-bottom:10px}
 
-/* Full-bleed editorial scenes. Overscan keeps the image covering its panel
-   throughout scroll motion; the words stay attached to the document. */
-.parallax-panel{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(335px,35vw,510px);display:grid;align-items:center;background:#171410;border-block:1px solid var(--line);--parallax-y:0px}
-.parallax-frame{position:absolute;inset:-48px 0;z-index:-3;transform:translate3d(0,var(--parallax-y),0);pointer-events:none}
+
+/* Cinematic scroll depth: the photographic layer is almost viewport-locked.
+   The text and the clipping window move with the normal document flow. */
+.parallax-panel{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(440px,65vh,700px);display:grid;align-items:center;background:#171410;border-block:1px solid var(--line);--parallax-offset:0px;--parallax-height:100%}
+.parallax-frame{position:absolute;inset:0;z-index:-3;pointer-events:none}
 .parallax-image{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--scene-position,center)}
 .parallax-veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(13,12,10,.88),rgba(13,12,10,.59) 32%,rgba(13,12,10,.10) 68%),linear-gradient(0deg,rgba(12,11,10,.64),transparent 25%,transparent 72%,rgba(12,11,10,.28))}
 .parallax-right .parallax-veil{background:linear-gradient(270deg,rgba(13,12,10,.9),rgba(13,12,10,.53) 35%,rgba(13,12,10,.08) 72%),linear-gradient(0deg,rgba(12,11,10,.45),transparent 35%)}
@@ -59,11 +60,21 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 .parallax-heading{font:400 clamp(2.6rem,5vw,5rem)/1.07 var(--serif);letter-spacing:-.05em;color:var(--cream)}
 .parallax-heading em{font-weight:400;color:#eed1a1}
 .parallax-description{font-size:clamp(13px,1.3vw,16px);color:#e5d7c5;max-width:360px;line-height:1.75;margin-top:18px}
-.parallax-rhythm,.parallax-welcome{min-height:clamp(280px,25vw,390px)}
-.parallax-rhythm .parallax-image,.parallax-welcome .parallax-image{object-fit:cover}
+.parallax-rhythm,.parallax-welcome{min-height:clamp(350px,49vh,510px)}
+.hero{--parallax-offset:0px;--parallax-height:100%}
+html.parallax-enabled .parallax-frame,html.parallax-enabled .hero-photo{
+ top:50%;bottom:auto;left:0;right:0;width:100%;height:var(--parallax-height,100%);
+ transform:translate3d(0,calc(-50% + var(--parallax-offset,0px)),0);
+}
+.parallax-visible .parallax-frame,.parallax-visible .hero-photo{will-change:transform}
+.motion-toggle{margin-top:13px;border:0;background:transparent;color:var(--muted);font:500 10px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:7px 0;display:inline-flex;align-items:center;gap:7px}
+.motion-toggle[hidden]{display:none}
+.motion-toggle:hover,.motion-toggle:focus-visible{color:var(--gold)}
+.motion-toggle:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.motion-indicator{width:7px;height:7px;border-radius:50%;background:#726c61}
+.motion-toggle[aria-pressed="true"] .motion-indicator{background:var(--gold);box-shadow:0 0 8px #d8b98180}
 @media(max-width:980px){.parallax-inner{width:calc(100% - 48px)}}
-@media(max-width:700px){.parallax-panel{min-height:390px}.parallax-rhythm,.parallax-welcome{min-height:330px}.parallax-inner{width:calc(100% - 34px);padding-block:52px;align-self:end}.parallax-copy{max-width:100%}.parallax-heading{font-size:clamp(2.4rem,9vw,3.8rem)}.parallax-veil,.parallax-right .parallax-veil{background:linear-gradient(0deg,rgba(11,10,9,.94),rgba(11,10,9,.62) 30%,rgba(11,10,9,.04) 85%)}.parallax-right .parallax-inner{justify-content:flex-start}.parallax-frame{inset:-28px 0}.parallax-copy .eyebrow{margin-bottom:12px}.parallax-description{margin-top:12px}}
-@media(prefers-reduced-motion:reduce){.parallax-frame{transform:none!important;inset:0}.parallax-panel{--parallax-y:0px}}
+@media(max-width:700px){.parallax-panel{min-height:clamp(390px,58vh,520px)}.parallax-rhythm,.parallax-welcome{min-height:350px}.parallax-inner{width:calc(100% - 34px);padding-block:52px;align-self:end}.parallax-copy{max-width:100%}.parallax-heading{font-size:clamp(2.4rem,9vw,3.8rem)}.parallax-veil,.parallax-right .parallax-veil{background:linear-gradient(0deg,rgba(11,10,9,.94),rgba(11,10,9,.62) 30%,rgba(11,10,9,.04) 85%)}.parallax-right .parallax-inner{justify-content:flex-start}.parallax-copy .eyebrow{margin-bottom:12px}.parallax-description{margin-top:12px}}
 
 </style>
 </head>
@@ -102,7 +113,7 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 <rect width="1440" height="760" fill="url(#grain)" opacity=".16" style="mix-blend-mode:soft-light"/>
 </svg>
 <img class="hero-art hero-photo" src="assets/hero-lounge.webp" alt="" aria-hidden="true" width="1600" height="900" fetchpriority="high" onerror="this.hidden=true">
-<div class="shell hero-inner"><div class="hero-copy"><div class="eyebrow">Independent music · Hospitality collection</div><h1>Every space<br>has a <span class="serif-italic">sound.</span></h1><p>Beautifully considered instrumental music for places that make an impression. From the quiet elegance of a hotel lounge to the last conversation over a cocktail.</p><div class="hero-ctas"><a class="button" href="#listen"><span aria-hidden="true">▶</span> Listen to The Grand Lounge</a><a class="button ghost" href="#collections">Discover the collections <span class="arrow" aria-hidden="true">↘</span></a></div><div class="hero-note"><span class="dot"></span> Two recordings selected for the opening collection.</div></div><div class="hero-caption"><b>The art of atmosphere</b> Volume I · The Grand Lounge</div></div>
+<div class="shell hero-inner"><div class="hero-copy"><div class="eyebrow">Independent music · Hospitality collection</div><h1>Every space<br>has a <span class="serif-italic">sound.</span></h1><p>Beautifully considered instrumental music for places that make an impression. From the quiet elegance of a hotel lounge to the last conversation over a cocktail.</p><div class="hero-ctas"><a class="button" href="#listen"><span aria-hidden="true">▶</span> Listen to The Grand Lounge</a><a class="button ghost" href="#collections">Discover the collections <span class="arrow" aria-hidden="true">↘</span></a></div><div class="hero-note"><span class="dot"></span> Two recordings selected for the opening collection.</div><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden><span class="motion-indicator" aria-hidden="true"></span><span id="motion-label">Parallax motion: off</span></button></div><div class="hero-caption"><b>The art of atmosphere</b> Volume I · The Grand Lounge</div></div>
 </section>
 <div class="venue-strip"><div class="shell venue-inner"><span>Designed for distinctive spaces</span><div class="venue-name">Boutique Hotels</div><div class="venue-name">Cocktail Bars</div><div class="venue-name">Fine Dining</div><div class="venue-name">Beach Clubs</div><div class="venue-name">Luxury Retail</div></div></div>
 <section class="section shell" id="collections"><div class="section-top"><div><div class="eyebrow">01 / The collections</div><h2>Five moods.<br><span class="serif-italic">One quiet philosophy.</span></h2></div><p>Distinct musical worlds, designed around the rhythm of a space. Our opening collection is ready to explore; four more are in development.</p></div>
@@ -190,31 +201,61 @@ document.getElementById('download-brief').addEventListener('click',()=>{const ur
 </script>
 <script>
 (function(){
- const panels=Array.from(document.querySelectorAll('[data-parallax-panel]'));
- if(!panels.length)return;
+ const roots=[document.querySelector('.hero'),...document.querySelectorAll('[data-parallax-panel]')].filter(Boolean);
+ if(!roots.length)return;
  const media=matchMedia('(prefers-reduced-motion: reduce)');
- const narrow=matchMedia('(max-width: 700px)');
+ const narrow=matchMedia('(max-width:700px)');
+ const button=document.getElementById('motion-toggle');
+ const label=document.getElementById('motion-label');
+ let choice=null;
+ try{const saved=localStorage.getItem('dp-parallax-motion');if(saved==='on'||saved==='off')choice=saved;}catch(e){}
  let queued=false;
+ const active=()=>choice==='on'||(choice===null&&!media.matches);
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
  function draw(){
   queued=false;
-  const height=window.innerHeight||document.documentElement.clientHeight;
-  const cap=narrow.matches?24:44;
-  panels.forEach(panel=>{
-   const rect=panel.getBoundingClientRect();
-   if(media.matches){panel.style.setProperty('--parallax-y','0px');return;}
-   if(rect.bottom < -100 || rect.top > height+100)return;
-   const progress=(height/2-(rect.top+rect.height/2))/((height+rect.height)/2);
-   const shift=Math.max(-cap,Math.min(cap,progress*cap));
-   panel.style.setProperty('--parallax-y',shift.toFixed(2)+'px');
+  if(!active())return;
+  const viewport=window.innerHeight||document.documentElement.clientHeight;
+  const mobile=narrow.matches;
+  // Read every rectangle first, then write styles, avoiding layout thrashing.
+  const geometry=roots.map(root=>({root,rect:root.getBoundingClientRect()}));
+  geometry.forEach(({root,rect})=>{
+   const visible=rect.bottom>0&&rect.top<viewport;
+   root.classList.toggle('parallax-visible',visible);
+   if(!visible)return;
+   const panel=rect.height;
+   const panorama=root.matches('.parallax-rhythm,.parallax-welcome');
+   // Taller photographs can be nearly viewport-locked; the ultra-wide panoramas
+   // use less vertical overscan so people and composition remain recognizable.
+   const rate=mobile?(panorama?.57:.72):(panorama?.82:.94);
+   const frame=Math.ceil(Math.max(panel+(mobile?(panorama?80:120):(panorama?140:220)),viewport*(mobile?(panorama?.68:.90):(panorama?.82:1.06))));
+   const desired=(viewport/2-(rect.top+panel/2))*rate;
+   // Only the visible part must be covered. This permits much larger travel
+   // while entering/leaving the viewport, without ever showing a blank edge.
+   const visibleTop=Math.max(0,-rect.top);
+   const visibleBottom=Math.min(panel,viewport-rect.top);
+   const min=visibleBottom-(panel+frame)/2;
+   const max=visibleTop+(frame-panel)/2;
+   const offset=clamp(desired,min,max);
+   root.style.setProperty('--parallax-height',frame+'px');
+   root.style.setProperty('--parallax-offset',offset.toFixed(2)+'px');
   });
  }
  function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+ function sync(){
+  const enabled=active();
+  document.documentElement.classList.toggle('parallax-enabled',enabled);
+  if(!enabled)roots.forEach(root=>{root.classList.remove('parallax-visible');root.style.removeProperty('--parallax-height');root.style.removeProperty('--parallax-offset');});
+  if(button){button.hidden=false;button.setAttribute('aria-pressed',String(enabled));label.textContent='Parallax motion: '+(enabled?'on':'off');}
+  schedule();
+ }
+ button?.addEventListener('click',()=>{choice=active()?'off':'on';try{localStorage.setItem('dp-parallax-motion',choice);}catch(e){}sync();});
  window.addEventListener('scroll',schedule,{passive:true});
  window.addEventListener('resize',schedule,{passive:true});
- window.addEventListener('pageshow',schedule);
- if(media.addEventListener)media.addEventListener('change',schedule);
- else if(media.addListener)media.addListener(schedule);
- schedule();
+ window.addEventListener('pageshow',sync);
+ if(media.addEventListener)media.addEventListener('change',sync);
+ else if(media.addListener)media.addListener(sync);
+ sync();
 })();
 </script>
 </body>
