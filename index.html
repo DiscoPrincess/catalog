@@ -227,8 +227,8 @@ document.getElementById('download-brief').addEventListener('click',()=>{const ur
    const panorama=root.matches('.parallax-rhythm,.parallax-welcome');
    // Taller photographs can be nearly viewport-locked; the ultra-wide panoramas
    // use less vertical overscan so people and composition remain recognizable.
-   const rate=mobile?(panorama?.57:.72):(panorama?.82:.94);
-   const frame=Math.ceil(Math.max(panel+(mobile?(panorama?80:120):(panorama?140:220)),viewport*(mobile?(panorama?.68:.90):(panorama?.82:1.06))));
+   const rate=mobile ? (panorama ? .57 : .72) : (panorama ? .82 : .94);
+   const frame=Math.ceil(Math.max(panel+(mobile?(panorama?80:120):(panorama?140:220)),viewport*(mobile ? (panorama ? .68 : .90) : (panorama ? .82 : 1.06))));
    const desired=(viewport/2-(rect.top+panel/2))*rate;
    // Only the visible part must be covered. This permits much larger travel
    // while entering/leaving the viewport, without ever showing a blank edge.

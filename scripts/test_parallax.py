@@ -41,7 +41,7 @@ def test_motion(browser, width, height, mobile=False):
         top=page.locator(selector).evaluate("(e)=>e.getBoundingClientRect().top+scrollY")
         first=max(0,top-100)
         scroll(page,first)
-        page.wait_for_function("(s)=>{const e=document.querySelector(s+' img'+(s==='.hero'?'.hero-photo':'.parallax-image'));return e&&e.complete&&e.naturalWidth>0}",selector)
+        page.wait_for_function("(s)=>{const e=document.querySelector(s+' img'+(s==='.hero'?'.hero-photo':'.parallax-image'));return e&&e.complete&&e.naturalWidth>0}",arg=selector)
         a=page.evaluate(read,selector)
         check_coverage(a,selector)
         scroll(page,first+180)
