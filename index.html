@@ -46,9 +46,8 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 .preview-icon[hidden],.audio-unavailable[hidden]{display:none!important}.audio-unavailable{font-size:11px;color:var(--muted);padding:0 20px 16px}.audio-track .track{padding-bottom:10px}
 
 
-/* Cinematic scroll depth: the photographic layer is almost viewport-locked.
-   The text and the clipping window move with the normal document flow. */
-.parallax-panel{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(440px,65vh,700px);display:grid;align-items:center;background:#171410;border-block:1px solid var(--line);--parallax-offset:0px;--parallax-height:100%}
+/* Continuous cinematic scroll depth. The photo travels at a stable slower rate. */
+.parallax-panel{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(440px,65vh,700px);display:grid;align-items:center;background:#171410;border-block:1px solid var(--line)}
 .parallax-frame{position:absolute;inset:0;z-index:-3;pointer-events:none}
 .parallax-image{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--scene-position,center)}
 .parallax-veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(13,12,10,.88),rgba(13,12,10,.59) 32%,rgba(13,12,10,.10) 68%),linear-gradient(0deg,rgba(12,11,10,.64),transparent 25%,transparent 72%,rgba(12,11,10,.28))}
@@ -61,12 +60,36 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 .parallax-heading em{font-weight:400;color:#eed1a1}
 .parallax-description{font-size:clamp(13px,1.3vw,16px);color:#e5d7c5;max-width:360px;line-height:1.75;margin-top:18px}
 .parallax-rhythm,.parallax-welcome{min-height:clamp(350px,49vh,510px)}
-.hero{--parallax-offset:0px;--parallax-height:100%}
-html.parallax-enabled .parallax-frame,html.parallax-enabled .hero-photo{
- top:50%;bottom:auto;left:0;right:0;width:100%;height:var(--parallax-height,100%);
- transform:translate3d(0,calc(-50% + var(--parallax-offset,0px)),0);
+/* A stable, oversized photo layer, driven by the browser's own scroll timeline.
+   Nothing changes its dimensions or compositing state while scrolling. */
+.hero,.parallax-panel{--parallax-overscan:34vh;view-timeline-name:--dp-scene;view-timeline-axis:block;view-timeline-inset:0px}
+.parallax-rhythm,.parallax-welcome{--parallax-overscan:25vh}
+@supports(height:1svh){
+ .hero,.parallax-panel{--parallax-overscan:34svh}
+ .parallax-rhythm,.parallax-welcome{--parallax-overscan:25svh}
 }
-.parallax-visible .parallax-frame,.parallax-visible .hero-photo{will-change:transform}
+html.parallax-enabled .parallax-frame,html.parallax-enabled .hero-photo{
+ top:calc(0px - var(--parallax-overscan));bottom:auto;left:0;right:0;
+ width:100%;height:calc(100% + var(--parallax-overscan) + var(--parallax-overscan));
+ will-change:transform;transform:translate3d(0,0,0);
+}
+@keyframes dp-parallax-drift{
+ from{transform:translate3d(0,calc(0px - var(--parallax-overscan)),0)}
+ to{transform:translate3d(0,var(--parallax-overscan),0)}
+}
+html.parallax-enabled.parallax-native .parallax-frame,html.parallax-enabled.parallax-native .hero-photo{
+ animation:dp-parallax-drift 1ms linear both;
+ animation-timeline:--dp-scene;
+ animation-range:cover 0% cover 100%;
+}
+@media(max-width:700px){
+ .hero,.parallax-panel{--parallax-overscan:26vh}
+ .parallax-rhythm,.parallax-welcome{--parallax-overscan:22vh}
+ @supports(height:1svh){
+  .hero,.parallax-panel{--parallax-overscan:26svh}
+  .parallax-rhythm,.parallax-welcome{--parallax-overscan:22svh}
+ }
+}
 .motion-toggle{margin-top:13px;border:0;background:transparent;color:var(--muted);font:500 10px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:7px 0;display:inline-flex;align-items:center;gap:7px}
 .motion-toggle[hidden]{display:none}
 .motion-toggle:hover,.motion-toggle:focus-visible{color:var(--gold)}
@@ -202,56 +225,59 @@ document.getElementById('download-brief').addEventListener('click',()=>{const ur
 <script>
 (function(){
  const roots=[document.querySelector('.hero'),...document.querySelectorAll('[data-parallax-panel]')].filter(Boolean);
- if(!roots.length)return;
+ const scenes=roots.map(root=>({root,layer:root.querySelector('.hero-photo,.parallax-frame')})).filter(s=>s.layer);
+ if(!scenes.length)return;
  const media=matchMedia('(prefers-reduced-motion: reduce)');
- const narrow=matchMedia('(max-width:700px)');
  const button=document.getElementById('motion-toggle');
  const label=document.getElementById('motion-label');
+ const html=document.documentElement;
+ const native=typeof CSS!=='undefined'&&CSS.supports('animation-timeline: --dp-scene')&&CSS.supports('view-timeline-name: --dp-scene')&&CSS.supports('animation-range: cover 0% cover 100%');
+ html.classList.toggle('parallax-native',native);
  let choice=null;
  try{const saved=localStorage.getItem('dp-parallax-motion');if(saved==='on'||saved==='off')choice=saved;}catch(e){}
- let queued=false;
  const active=()=>choice==='on'||(choice===null&&!media.matches);
- const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+ let queued=false,dirty=true,viewport=0;
+ // Only used on browsers without native scroll-driven animations. Measure
+ // on layout changes, never during ordinary scrolling. Each scroll frame
+ // writes only the compositor-friendly transform of the stable image layer.
+ function measure(){
+  dirty=false;
+  viewport=document.documentElement.clientHeight||window.innerHeight;
+  const scroll=window.scrollY;
+  for(const s of scenes){
+   const rect=s.root.getBoundingClientRect();
+   s.top=rect.top+scroll;
+   s.height=rect.height;
+   s.travel=Math.max(0,(s.layer.offsetHeight-s.root.clientHeight)/2);
+  }
+ }
  function draw(){
   queued=false;
-  if(!active())return;
-  const viewport=window.innerHeight||document.documentElement.clientHeight;
-  const mobile=narrow.matches;
-  // Read every rectangle first, then write styles, avoiding layout thrashing.
-  const geometry=roots.map(root=>({root,rect:root.getBoundingClientRect()}));
-  geometry.forEach(({root,rect})=>{
-   const visible=rect.bottom>0&&rect.top<viewport;
-   root.classList.toggle('parallax-visible',visible);
-   if(!visible)return;
-   const panel=rect.height;
-   const panorama=root.matches('.parallax-rhythm,.parallax-welcome');
-   // Taller photographs can be nearly viewport-locked; the ultra-wide panoramas
-   // use less vertical overscan so people and composition remain recognizable.
-   const rate=mobile ? (panorama ? .57 : .72) : (panorama ? .82 : .94);
-   const frame=Math.ceil(Math.max(panel+(mobile?(panorama?80:120):(panorama?140:220)),viewport*(mobile ? (panorama ? .68 : .90) : (panorama ? .82 : 1.06))));
-   const desired=(viewport/2-(rect.top+panel/2))*rate;
-   // Only the visible part must be covered. This permits much larger travel
-   // while entering/leaving the viewport, without ever showing a blank edge.
-   const visibleTop=Math.max(0,-rect.top);
-   const visibleBottom=Math.min(panel,viewport-rect.top);
-   const min=visibleBottom-(panel+frame)/2;
-   const max=visibleTop+(frame-panel)/2;
-   const offset=clamp(desired,min,max);
-   root.style.setProperty('--parallax-height',frame+'px');
-   root.style.setProperty('--parallax-offset',offset.toFixed(2)+'px');
-  });
+  if(native||!active())return;
+  if(dirty)measure();
+  const scroll=window.scrollY;
+  for(const s of scenes){
+   const p=Math.max(0,Math.min(1,(scroll+viewport-s.top)/(viewport+s.height)));
+   const offset=(p*2-1)*s.travel;
+   if(s.offset!==offset){s.offset=offset;s.layer.style.transform='translate3d(0,'+offset.toFixed(3)+'px,0)';}
+  }
  }
- function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+ function schedule(){if(!native&&active()&&!queued){queued=true;requestAnimationFrame(draw);}}
+ function invalidate(){dirty=true;schedule();}
  function sync(){
   const enabled=active();
-  document.documentElement.classList.toggle('parallax-enabled',enabled);
-  if(!enabled)roots.forEach(root=>{root.classList.remove('parallax-visible');root.style.removeProperty('--parallax-height');root.style.removeProperty('--parallax-offset');});
+  html.classList.toggle('parallax-enabled',enabled);
+  if(!enabled)for(const s of scenes){s.layer.style.removeProperty('transform');s.offset=undefined;}
   if(button){button.hidden=false;button.setAttribute('aria-pressed',String(enabled));label.textContent='Parallax motion: '+(enabled?'on':'off');}
-  schedule();
+  invalidate();
  }
  button?.addEventListener('click',()=>{choice=active()?'off':'on';try{localStorage.setItem('dp-parallax-motion',choice);}catch(e){}sync();});
- window.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('resize',schedule,{passive:true});
+ if(!native){
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',invalidate,{passive:true});
+  if('ResizeObserver' in window){const observer=new ResizeObserver(invalidate);observer.observe(document.body);for(const s of scenes)observer.observe(s.root);}
+  if(document.fonts?.ready)document.fonts.ready.then(invalidate);
+ }
  window.addEventListener('pageshow',sync);
  if(media.addEventListener)media.addEventListener('change',sync);
  else if(media.addListener)media.addListener(sync);
