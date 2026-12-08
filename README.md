@@ -41,3 +41,7 @@ The six optimized WebP images are committed in the repository root's `assets/` d
 | `assets/morning-ritual.webp` | 1000 × 750 | Collection cover |
 
 The Pages workflow copies the assets directory automatically. SVG illustrations provide a fallback if a photo fails to load. These generated images do not depict actual clients.
+
+## Grand Lounge audio previews
+
+The public source song links are retained in `catalog.json`. `scripts/import_treblo.py` resolves only the two supplied public Treblo song pages in a browser, validates the original OGG audio, and writes the two files under `assets/audio/`. The Pages workflow attempts import when either recording is missing. It publishes only verified local audio via the native HTML audio player; if a source cannot be accessed unambiguously, the original Treblo link remains available. No commercial clearance is inferred from import. The source song pages must permit public playback/download. Run the workflow manually to retry after an unsuccessful import.
