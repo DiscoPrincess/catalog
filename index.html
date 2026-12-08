@@ -44,6 +44,27 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 .audio-error{font-size:11px;margin-top:8px;color:var(--muted)}
 @media(max-width:700px){.audio-controls{padding:0 12px 16px}.audio-track .track{gap:10px}}
 .preview-icon[hidden],.audio-unavailable[hidden]{display:none!important}.audio-unavailable{font-size:11px;color:var(--muted);padding:0 20px 16px}.audio-track .track{padding-bottom:10px}
+
+/* Full-bleed editorial scenes. Overscan keeps the image covering its panel
+   throughout scroll motion; the words stay attached to the document. */
+.parallax-panel{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(335px,35vw,510px);display:grid;align-items:center;background:#171410;border-block:1px solid var(--line);--parallax-y:0px}
+.parallax-frame{position:absolute;inset:-48px 0;z-index:-3;transform:translate3d(0,var(--parallax-y),0);pointer-events:none}
+.parallax-image{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--scene-position,center)}
+.parallax-veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(13,12,10,.88),rgba(13,12,10,.59) 32%,rgba(13,12,10,.10) 68%),linear-gradient(0deg,rgba(12,11,10,.64),transparent 25%,transparent 72%,rgba(12,11,10,.28))}
+.parallax-right .parallax-veil{background:linear-gradient(270deg,rgba(13,12,10,.9),rgba(13,12,10,.53) 35%,rgba(13,12,10,.08) 72%),linear-gradient(0deg,rgba(12,11,10,.45),transparent 35%)}
+.parallax-inner{position:relative;width:min(1200px,calc(100% - 88px));margin-inline:auto;padding-block:64px;display:flex}
+.parallax-right .parallax-inner{justify-content:flex-end}
+.parallax-copy{max-width:530px;text-shadow:0 2px 24px #0009}
+.parallax-copy .eyebrow{margin-bottom:20px}
+.parallax-heading{font:400 clamp(2.6rem,5vw,5rem)/1.07 var(--serif);letter-spacing:-.05em;color:var(--cream)}
+.parallax-heading em{font-weight:400;color:#eed1a1}
+.parallax-description{font-size:clamp(13px,1.3vw,16px);color:#e5d7c5;max-width:360px;line-height:1.75;margin-top:18px}
+.parallax-rhythm,.parallax-welcome{min-height:clamp(280px,25vw,390px)}
+.parallax-rhythm .parallax-image,.parallax-welcome .parallax-image{object-fit:cover}
+@media(max-width:980px){.parallax-inner{width:calc(100% - 48px)}}
+@media(max-width:700px){.parallax-panel{min-height:390px}.parallax-rhythm,.parallax-welcome{min-height:330px}.parallax-inner{width:calc(100% - 34px);padding-block:52px;align-self:end}.parallax-copy{max-width:100%}.parallax-heading{font-size:clamp(2.4rem,9vw,3.8rem)}.parallax-veil,.parallax-right .parallax-veil{background:linear-gradient(0deg,rgba(11,10,9,.94),rgba(11,10,9,.62) 30%,rgba(11,10,9,.04) 85%)}.parallax-right .parallax-inner{justify-content:flex-start}.parallax-frame{inset:-28px 0}.parallax-copy .eyebrow{margin-bottom:12px}.parallax-description{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.parallax-frame{transform:none!important;inset:0}.parallax-panel{--parallax-y:0px}}
+
 </style>
 </head>
 <body>
@@ -92,9 +113,19 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 <article class="collection"><div class="cover dinner"><svg viewBox="0 0 420 220" aria-hidden="true"><g stroke="#d8b57b" fill="none" opacity=".6"><ellipse cx="210" cy="152" rx="145" ry="45"/><ellipse cx="210" cy="152" rx="123" ry="35"/><ellipse cx="210" cy="152" rx="99" ry="25"/><path d="M210 26v102M191 128h38M197 128l-6 22h38l-6-22"/></g><path d="M210 13q-17 20 0 30 17-10 0-30" fill="#f0d099"/><circle cx="210" cy="31" r="55" fill="#ecba6b" opacity=".08"/><g fill="#e3c18b" opacity=".6"><circle cx="84" cy="100" r="2"/><circle cx="335" cy="100" r="2"/><circle cx="125" cy="69" r="1.5"/><circle cx="295" cy="69" r="1.5"/></g></svg><img class="collection-photo" src="assets/dinner-collection.webp" width="1000" height="750" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="cover-label">IV — The Dinner Collection</span></div><div class="collection-info"><span class="state">In development</span><h3>The Dinner Collection</h3><p>Understated soul, elegant guitar and the soft pulse of jazz. Music that makes room for conversation.</p><div class="collection-meta"><span class="tag">Instrumental soul</span><span class="tag">Fine dining</span><span class="tag">65–95 BPM target</span></div></div></article>
 <article class="collection"><div class="cover morning"><svg viewBox="0 0 420 220" aria-hidden="true"><g fill="none" stroke="#e6d3a6" stroke-opacity=".7"><path d="M100 220V95a110 110 0 0 1 220 0v125M120 220V95a90 90 0 0 1 180 0v125M210 0v220M120 100h180M120 157h180"/></g><circle cx="248" cy="58" r="30" fill="#e6cf9e" opacity=".55"/><path d="M50 220h320M160 180h100" stroke="#d8c49b" stroke-opacity=".5"/><path d="M185 163h42v22a21 21 0 0 1-42 0zM227 168h7a9 9 0 0 1 0 18h-7" fill="#c9b997" fill-opacity=".45" stroke="#e6d3a6"/><path d="M198 153q-10-9 0-19m15 19q-10-9 0-19" stroke="#e6d3a6" fill="none" opacity=".5"/></svg><img class="collection-photo" src="assets/morning-ritual.webp" width="1000" height="750" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="cover-label">V — Morning Ritual</span></div><div class="collection-info"><span class="state">In development</span><h3>Morning Ritual</h3><p>Gentle piano, acoustic textures and mellow funk. A beautiful beginning, without a sense of hurry.</p><div class="collection-meta"><span class="tag">Acoustic jazz</span><span class="tag">Cafés &amp; breakfast</span><span class="tag">75–100 BPM target</span></div></div></article>
 </div></section>
+<aside class="parallax-panel parallax-left parallax-sound" data-parallax-panel aria-label="The feeling of sound" style="--scene-position:69% 46%">
+  <div class="parallax-frame" aria-hidden="true"><img src="assets/parallax/jazz-club.webp" width="1599" height="900" alt="" loading="lazy" decoding="async" class="parallax-image"></div>
+  <div class="parallax-veil" aria-hidden="true"></div>
+  <div class="shell parallax-inner"><div class="parallax-copy"><span class="eyebrow">The feeling of sound</span><p class="parallax-heading">A moment worth<br><em>staying for.</em></p><p class="parallax-description">The warmth of jazz. The quiet pleasure of being present.</p></div></div>
+</aside>
 <section class="section listening" id="listen"><div class="shell listen-grid"><div class="listen-copy"><div class="eyebrow">02 / The listening room</div><h2>Close your eyes.<br><span class="serif-italic">Stay a while.</span></h2><p>Discover the first two pieces from The Grand Lounge. An introduction to the sound of the collection. Open the original recordings on Treblo while we prepare the on-site listening experience.</p><div class="record-wrap"><div class="record" aria-hidden="true"></div><div><h3 style="font-size:20px">The Grand Lounge</h3><small>Opening selection · 2 recordings</small></div></div></div>
 <div class="tracklist"><div class="trackhead"><span>Opening selection</span><span>Instrumental previews</span></div><article class="audio-track" data-track="GL-0001"><div class="track"><span class="play preview-icon" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M7 3v18l15-9z"/></svg></span><span class="track-title"><strong class="audio-title">Selection 01</strong><small>The Grand Lounge · GL-0001<span class="audio-duration"></span></small></span><a class="source-link" href="https://treblo.com/song/6774e6d1-06cb-4cf1-898e-59c75e19fce5" target="_blank" rel="noopener noreferrer" aria-label="Listen to selection 01 on Treblo">Listen on Treblo ↗</a></div><p class="audio-unavailable">Listen on Treblo · on-site preview not yet available.</p><div class="audio-controls" hidden><audio controls preload="none" aria-label="Play Grand Lounge selection 01"></audio><p class="audio-error" role="status" hidden>Preview unavailable. Use the Treblo link above.</p></div></article><article class="audio-track" data-track="GL-0002"><div class="track"><span class="play preview-icon" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M7 3v18l15-9z"/></svg></span><span class="track-title"><strong class="audio-title">Selection 02</strong><small>The Grand Lounge · GL-0002<span class="audio-duration"></span></small></span><a class="source-link" href="https://treblo.com/song/0bbc47a6-2d6d-49ac-936d-62ed37466881" target="_blank" rel="noopener noreferrer" aria-label="Listen to selection 02 on Treblo">Listen on Treblo ↗</a></div><p class="audio-unavailable">Listen on Treblo · on-site preview not yet available.</p><div class="audio-controls" hidden><audio controls preload="none" aria-label="Play Grand Lounge selection 02"></audio><p class="audio-error" role="status" hidden>Preview unavailable. Use the Treblo link above.</p></div></article><div class="track-foot">Listening and evaluation only. Commercial playback requires a separate licence.</div></div></div></section>
 <section class="section shell editorial"><div><div class="eyebrow">03 / A considered approach</div><h2>Music that belongs.<br><span class="serif-italic">Never intrudes.</span></h2><p>The most memorable rooms share an understanding: atmosphere is not an accessory. It is an essential part of hospitality. Our ambition is to create music that feels as carefully chosen as the lighting, the design and the welcome.</p></div><div class="principles"><div class="principle"><span>01.</span><div><h3>Curated, not random.</h3><p>Collections conceived for specific moments, moods and spaces, with a coherent musical language.</p></div></div><div class="principle"><span>02.</span><div><h3>Beautifully unobtrusive.</h3><p>Instrumental arrangements and a considered dynamic range that leave room for conversation.</p></div></div><div class="principle"><span>03.</span><div><h3>Clarity by design.</h3><p>Our licensing framework is being developed around documented rights, transparent scope and responsible use.</p></div></div></div></section>
+<aside class="parallax-panel parallax-right parallax-rhythm" data-parallax-panel aria-label="The rhythm of hospitality" style="--scene-position:43% 50%">
+  <div class="parallax-frame" aria-hidden="true"><img src="assets/parallax/rooftop.webp" width="1648" height="303" alt="" loading="lazy" decoding="async" class="parallax-image"></div>
+  <div class="parallax-veil" aria-hidden="true"></div>
+  <div class="shell parallax-inner"><div class="parallax-copy"><span class="eyebrow">The rhythm of hospitality</span><p class="parallax-heading">Let the evening<br><em>unfold.</em></p><p class="parallax-description">From golden-hour gatherings to the intimacy of the night.</p></div></div>
+</aside>
 <section class="section licensing" id="licensing"><div class="shell"><div class="section-top"><div><div class="eyebrow">04 / Proposed licensing</div><h2>A sound of <span class="serif-italic">your own.</span></h2></div><p>From independent venues to a distinctive sound across a group of properties. Explore the proposed licensing models for the future service.</p></div>
 <div class="plans"><article class="plan"><div class="eyebrow">For one location</div><h3>Essential</h3><div class="price">€9.95 <small>/ month</small></div><p>A beautifully simple way to bring a curated sound to your space.</p><ul><li>Curated catalog access</li><li>One venue / one zone</li><li>Continuous background listening</li></ul><a class="button ghost" href="#brief" data-plan="Essential">Explore this model <span aria-hidden="true">↗</span></a></article>
 <article class="plan"><div class="eyebrow">For evolving spaces</div><h3>Professional</h3><div class="price">€19.95 <small>/ month</small></div><p>A more considered sound, shaped around the rhythm of your day.</p><ul><li>Daypart programming</li><li>Multiple zones within one venue</li><li>Offline playback concept</li></ul><a class="button" href="#brief" data-plan="Professional">Explore this model <span aria-hidden="true">↗</span></a></article>
@@ -102,6 +133,11 @@ header{height:80px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.89
 <p class="fine">Illustrative launch pricing, not an offer for purchase. Prices exclude VAT and applicable public-performance or neighbouring-rights fees. Catalog access, streaming, scheduling and offline playback are planned features, not currently available services. Final rights clearance and written licensing terms are required before commercial use.</p>
 <article class="wholesale" id="partners"><div><div class="eyebrow">For distributors &amp; hospitality groups</div><h3>Good sound travels well.</h3><p>We envision wholesale catalog licensing, non-exclusive distribution, white-label programming and music delivery partnerships for established hospitality music providers and multi-location brands. Territory, repertoire, usage rights and delivery would be agreed individually.</p></div><a class="button ghost" href="#brief" data-plan="Wholesale / distribution">Explore a partnership <span aria-hidden="true">↗</span></a></article>
 </div></section>
+<aside class="parallax-panel parallax-left parallax-welcome" data-parallax-panel aria-label="The art of atmosphere" style="--scene-position:69% 50%">
+  <div class="parallax-frame" aria-hidden="true"><img src="assets/parallax/fine-dining.webp" width="1648" height="305" alt="" loading="lazy" decoding="async" class="parallax-image"></div>
+  <div class="parallax-veil" aria-hidden="true"></div>
+  <div class="shell parallax-inner"><div class="parallax-copy"><span class="eyebrow">The art of atmosphere</span><p class="parallax-heading">Make every visit<br><em>a memory.</em></p><p class="parallax-description">A considered soundtrack for the moments that bring us together.</p></div></div>
+</aside>
 <section class="section inquiry" id="brief"><div class="shell inquiry-grid"><div class="inquiry-copy"><div class="eyebrow">05 / The next conversation</div><h2>Tell us about<br><span class="serif-italic">your kind of place.</span></h2><p>A hotel's first impression. An intimate bar at midnight. A restaurant that feels like nowhere else. Begin with the atmosphere you have in mind.</p><p>This is a catalog showcase and development preview. You can prepare a licensing brief locally. A verified business contact and commercial service will be introduced before launch.</p><span class="preview-label">Preview · No online transactions</span></div>
 <div class="form-card"><form id="brief-form"><div class="form-grid"><div class="field"><label for="venue">Type of space</label><select id="venue" name="venue"><option>Boutique hotel</option><option>Cocktail / wine bar</option><option>Restaurant</option><option>Café</option><option>Beach club</option><option>Luxury retail</option><option>Music distributor</option><option>Other hospitality space</option></select></div><div class="field"><label for="collection">Preferred collection</label><select id="collection" name="collection"><option>The Grand Lounge</option><option>After Hours</option><option>Coastal Sessions</option><option>The Dinner Collection</option><option>Morning Ritual</option><option>Multiple collections</option></select></div><div class="field"><label for="plan">Licensing model</label><select id="plan" name="plan"><option>Essential</option><option>Professional</option><option>Signature</option><option>Wholesale / distribution</option><option>Not decided</option></select></div><div class="field"><label for="locations">Locations</label><select id="locations" name="locations"><option>One</option><option>2–5</option><option>6–20</option><option>21+</option></select></div></div><button class="button" type="submit">Prepare a licensing brief <span aria-hidden="true">↗</span></button><p class="fine">Your selections stay in this browser. No information is submitted, stored by us or sent to a third party.</p></form><pre class="brief" id="brief-output" hidden></pre><div class="brief-actions" id="brief-actions" hidden><button type="button" class="button ghost" id="copy-brief">Copy brief</button><button type="button" class="button ghost" id="download-brief">Download brief</button></div><p id="brief-status" class="status" role="status" aria-live="polite"></p><noscript><p class="fine">Enable JavaScript to generate a local brief. All collection and licensing information remains available above.</p></noscript></div>
 </div></section>
@@ -150,6 +186,35 @@ document.getElementById('download-brief').addEventListener('click',()=>{const ur
    players.push(player);
   });
  }catch(e){console.warn('Local preview metadata could not be loaded');}
+})();
+</script>
+<script>
+(function(){
+ const panels=Array.from(document.querySelectorAll('[data-parallax-panel]'));
+ if(!panels.length)return;
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const narrow=matchMedia('(max-width: 700px)');
+ let queued=false;
+ function draw(){
+  queued=false;
+  const height=window.innerHeight||document.documentElement.clientHeight;
+  const cap=narrow.matches?24:44;
+  panels.forEach(panel=>{
+   const rect=panel.getBoundingClientRect();
+   if(media.matches){panel.style.setProperty('--parallax-y','0px');return;}
+   if(rect.bottom < -100 || rect.top > height+100)return;
+   const progress=(height/2-(rect.top+rect.height/2))/((height+rect.height)/2);
+   const shift=Math.max(-cap,Math.min(cap,progress*cap));
+   panel.style.setProperty('--parallax-y',shift.toFixed(2)+'px');
+  });
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('pageshow',schedule);
+ if(media.addEventListener)media.addEventListener('change',schedule);
+ else if(media.addListener)media.addListener(schedule);
+ schedule();
 })();
 </script>
 </body>
