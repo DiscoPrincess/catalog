@@ -111,7 +111,7 @@
         "verified": false,
         "local_audio": null,
         "format": "ogg",
-        "import_status": "pending"
+        "import_status": "source_page_unavailable"
       },
       "duration_seconds": null,
       "bpm": null,
@@ -140,7 +140,7 @@
         "verified": false,
         "local_audio": null,
         "format": "ogg",
-        "import_status": "pending"
+        "import_status": "source_page_unavailable"
       },
       "duration_seconds": null,
       "bpm": null,

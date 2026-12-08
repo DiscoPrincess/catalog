@@ -3,6 +3,15 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      gl_0001_url:
+        description: "Public direct OGG download URL for Selection 01 (optional)"
+        required: false
+        type: string
+      gl_0002_url:
+        description: "Public direct OGG download URL for Selection 02 (optional)"
+        required: false
+        type: string
 permissions:
   contents: write
   pages: write
@@ -21,8 +30,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Import original Grand Lounge OGG files if missing
         id: import_audio
-        if: ${{ hashFiles('assets/audio/GL-0001.ogg') == '' || hashFiles('assets/audio/GL-0002.ogg') == '' }}
-        continue-on-error: true
+        if: ${{ github.event_name == 'workflow_dispatch' || (hashFiles('assets/audio/GL-0001.ogg') != '' && hashFiles('assets/audio/GL-0002.ogg') != '') }}
+        env:
+          GL_0001_URL: ${{ inputs.gl_0001_url }}
+          GL_0002_URL: ${{ inputs.gl_0002_url }}
         timeout-minutes: 5
         run: |
           python -m pip install --quiet playwright
@@ -35,6 +46,17 @@ jobs:
             git commit -m "Import verified original Grand Lounge OGG previews"
             git push origin HEAD:main
           fi
+      - name: Report audio availability
+        run: |
+          echo "### Grand Lounge audio" >> "$GITHUB_STEP_SUMMARY"
+          for id in GL-0001 GL-0002; do
+            if test -s "assets/audio/$id.ogg"; then
+              echo "- $id: local audio present" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- $id: OGG source unavailable; Treblo link only" >> "$GITHUB_STEP_SUMMARY"
+              echo "::warning::$id audio has not been imported."
+            fi
+          done
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Assemble static showcase

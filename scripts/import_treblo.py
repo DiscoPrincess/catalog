@@ -3,6 +3,8 @@
 import hashlib
 import html
 import json
+import os
+import shutil
 import re
 import subprocess
 import sys
@@ -22,7 +24,8 @@ SONGS = {
 
 def allowed(url):
     p = urllib.parse.urlparse(url)
-    return p.scheme == "https" and (p.hostname == "treblo.com" or bool(p.hostname and p.hostname.endswith(".treblo.com")))
+    host = p.hostname or ""
+    return p.scheme == "https" and not p.username and not p.password and any(host == d or host.endswith("." + d) for d in ("treblo.com", "sonauto.ai"))
 
 def ogg_url(url):
     return allowed(url) and urllib.parse.urlparse(url).path.lower().endswith(".ogg")
@@ -58,6 +61,11 @@ def fetch_audio(url, page_url, context, dest):
         raise ValueError("Response is not a valid-sized OGG")
     temp = dest.with_suffix(".tmp.ogg")
     temp.write_bytes(data)
+    return validate_audio(temp, data)
+
+def validate_audio(temp, data):
+    if not data.startswith(b"OggS") or not 1024 < len(data) <= MAX_BYTES:
+        raise ValueError("Invalid local OGG file")
     try:
         info = subprocess.check_output(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(temp)], text=True, timeout=30)
         metadata = json.loads(info)
@@ -108,9 +116,16 @@ def resolve_track(browser, track, sid):
             pass
     page.on("response", response_handler)
     try:
+        direct = os.environ.get(track["id"].replace("-", "_") + "_URL", "").strip()
+        if direct:
+            if not ogg_url(direct):
+                raise ValueError("Provide a public Treblo or Sonauto HTTPS .ogg URL")
+            dest = OUT / (track["id"] + ".ogg")
+            temp, data, duration = fetch_audio(direct, page_url, context, dest)
+            return temp, dest, hashlib.sha256(data).hexdigest(), round(duration, 2), len(data)
         res = page.goto(page_url, wait_until="domcontentloaded", timeout=25000)
         if res is None or res.status >= 400 or not allowed(page.url):
-            raise ValueError("Song page inaccessible")
+            raise ValueError("Song page inaccessible (HTTP " + str(res.status if res else "unknown") + ")")
         page.wait_for_timeout(2000)
         markup = page.content()
         strong.extend(u for u in extract_urls(markup) if sid in u)
@@ -171,7 +186,13 @@ def main():
                     if dest.exists() and track["preview"].get("verified") and track["preview"].get("local_audio") == "assets/audio/" + tid + ".ogg":
                         print(tid + ": existing verified local audio retained")
                         continue
-                    result = resolve_track(browser, track, SONGS[tid])
+                    if dest.exists():
+                        temp = dest.with_suffix(".tmp.ogg")
+                        shutil.copyfile(dest, temp)
+                        temp, data, duration = validate_audio(temp, temp.read_bytes())
+                        result = (temp, dest, hashlib.sha256(data).hexdigest(), round(duration, 2), len(data))
+                    else:
+                        result = resolve_track(browser, track, SONGS[tid])
                     results.append((track, result))
                     print(tid + ": public OGG validated, " + str(result[4]) + " bytes; " + str(result[3]) + " seconds")
             finally:
@@ -195,5 +216,7 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as e:
-        print("Import incomplete:", type(e).__name__, str(e).split("\n")[0][:200], file=sys.stderr)
+        # Do not log full URLs or expiring download tokens.
+        message = re.sub(r"https?://\S+", "[URL omitted]", str(e).split("\n")[0])[:200]
+        print("Import incomplete:", type(e).__name__, message, file=sys.stderr)
         sys.exit(1)
